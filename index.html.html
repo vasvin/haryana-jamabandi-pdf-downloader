@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Haryana Jamabandi PDF Downloader</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #172b4d;
+      --blue: #2457a7;
+      --light: #f3f6fb;
+      --border: #d8e0eb;
+      --text: #1e293b;
+      --muted: #5b6678;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 28px 16px;
+      background: var(--light);
+      color: var(--text);
+      font-family: Arial, "Noto Sans Devanagari", sans-serif;
+      line-height: 1.55;
+    }
+    .container {
+      width: min(720px, 100%);
+      margin: 0 auto;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 12px 34px rgba(23, 43, 77, .09);
+    }
+    header {
+      padding: 25px 28px;
+      color: #fff;
+      background: var(--navy);
+    }
+    h1 { margin: 0 0 6px; font-size: 23px; }
+    header p { margin: 0; color: #dbe7fa; font-size: 14px; }
+    main { padding: 26px 28px 30px; }
+    label { display: block; font-weight: 700; margin-bottom: 8px; }
+    .field-row { display: flex; gap: 10px; }
+    input {
+      min-width: 0;
+      flex: 1;
+      padding: 13px 14px;
+      border: 1px solid #b9c6d8;
+      border-radius: 9px;
+      font-size: 17px;
+      outline: none;
+    }
+    input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(36,87,167,.13); }
+    button {
+      border: 0;
+      border-radius: 9px;
+      padding: 13px 19px;
+      background: var(--blue);
+      color: white;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button:hover { background: #194783; }
+    .hint { color: var(--muted); font-size: 13px; margin: 9px 0 0; }
+    .status {
+      display: none;
+      margin-top: 17px;
+      padding: 12px 14px;
+      border-radius: 9px;
+      background: #eef5ff;
+      border: 1px solid #c9dcf7;
+      overflow-wrap: anywhere;
+    }
+    .status a { color: #174f9c; font-weight: 700; }
+    .instructions {
+      margin-top: 28px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+    }
+    h2 { margin: 0 0 12px; font-size: 19px; color: var(--navy); }
+    ol { padding-left: 22px; margin: 0; }
+    li { margin: 0 0 10px; }
+    .note {
+      margin-top: 17px;
+      padding: 13px 15px;
+      border-left: 4px solid #d39a24;
+      background: #fff8e8;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+    .url-preview {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      color: var(--muted);
+      font-size: 12px;
+      overflow-wrap: anywhere;
+    }
+    @media (max-width: 520px) {
+      body { padding: 12px 8px; }
+      header, main { padding: 21px 18px; }
+      .field-row { flex-direction: column; }
+      button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Haryana Jamabandi PDF Downloader</h1>
+      <p>Download a Jamabandi PDF using its completed Request ID.</p>
+    </header>
+
+    <main>
+      <form id="downloadForm">
+        <label for="requestId">Enter Request ID / अनुरोध संख्या दर्ज करें</label>
+        <div class="field-row">
+          <input
+            id="requestId"
+            name="requestId"
+            type="text"
+            inputmode="numeric"
+            autocomplete="off"
+            placeholder="e.g. 22345"
+            aria-describedby="idHint"
+            required
+            pattern="[0-9]+"
+            title="Please enter the numeric Request ID."
+          >
+          <button type="submit">Download PDF / PDF डाउनलोड करें</button>
+        </div>
+        <p class="hint" id="idHint">Enter only the numeric Request ID. Do not paste the full URL.</p>
+      </form>
+
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+      <div class="url-preview" id="urlPreview" hidden></div>
+
+      <section class="instructions">
+        <h2>Instructions (English)</h2>
+        <ol>
+          <li>Open the official Haryana Revenue website: <a href="https://revenueharyana.gov.in/" target="_blank" rel="noopener noreferrer">revenueharyana.gov.in</a>.</li>
+          <li>Log in to the website in this same browser and keep the session active.</li>
+          <li>Find your Jamabandi application/request and check its status.</li>
+          <li>Wait until the request status shows <strong>COMPLETED</strong>.</li>
+          <li>Copy the Request ID (numeric ID), enter it in the box above, and click <strong>Download PDF</strong>.</li>
+          <li>The official API download link will open in a new tab. If the PDF does not open, check that you are still logged in and that the request is completed.</li>
+        </ol>
+
+        <h2 style="margin-top:22px">हिंदी में निर्देश</h2>
+        <ol>
+          <li>सबसे पहले आधिकारिक हरियाणा राजस्व वेबसाइट <a href="https://revenueharyana.gov.in/" target="_blank" rel="noopener noreferrer">revenueharyana.gov.in</a> खोलें।</li>
+          <li>इसी ब्राउज़र में वेबसाइट पर लॉगिन करें और अपना लॉगिन सेशन चालू रखें।</li>
+          <li>अपनी जमाबंदी की आवेदन/रिक्वेस्ट की स्थिति (Status) देखें।</li>
+          <li>जब तक स्थिति <strong>COMPLETED</strong> न हो जाए, डाउनलोड करने का प्रयास न करें।</li>
+          <li>COMPLETED होने के बाद Request ID / अनुरोध संख्या कॉपी करें। ऊपर दिए बॉक्स में केवल नंबर डालें।</li>
+          <li><strong>Download PDF / PDF डाउनलोड करें</strong> बटन दबाएँ। आधिकारिक डाउनलोड लिंक नए टैब में खुलेगा।</li>
+          <li>यदि PDF नहीं खुलती है, तो जाँचें कि वेबसाइट पर आपका लॉगिन अभी भी चालू है और रिक्वेस्ट का स्टेटस COMPLETED है।</li>
+        </ol>
+
+        <div class="note">
+          <strong>Important / जरूरी सूचना:</strong>
+          This page only opens the official Haryana Revenue download endpoint. It does not log in, check request status, or store your Request ID. Keep your login details private. Use this only for records you are authorised to access.
+          <br><br>
+          यह पेज केवल हरियाणा राजस्व विभाग के आधिकारिक डाउनलोड लिंक को खोलता है। यह स्वयं लॉगिन या रिक्वेस्ट का स्टेटस चेक नहीं करता और Request ID सेव नहीं करता। अपनी लॉगिन जानकारी किसी के साथ साझा न करें।
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const BASE_URL = "https://api.revenueharyana.gov.in/api/Jamabandi/download-jamabandi/";
+    const form = document.getElementById("downloadForm");
+    const requestIdInput = document.getElementById("requestId");
+    const statusBox = document.getElementById("status");
+    const urlPreview = document.getElementById("urlPreview");
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const requestId = requestIdInput.value.trim();
+
+      if (!/^[0-9]+$/.test(requestId)) {
+        statusBox.style.display = "block";
+        statusBox.textContent = "Please enter a valid numeric Request ID. / कृपया सही संख्यात्मक Request ID दर्ज करें।";
+        urlPreview.hidden = true;
+        requestIdInput.focus();
+        return;
+      }
+
+      const downloadUrl = BASE_URL + encodeURIComponent(requestId);
+      statusBox.style.display = "block";
+      statusBox.innerHTML = 'Opening the official download link. If it does not open, verify that the request is COMPLETED and you are logged in. / आधिकारिक डाउनलोड लिंक खोला जा रहा है।';
+      urlPreview.hidden = false;
+      urlPreview.textContent = downloadUrl;
+
+      // Open directly in a new tab so the browser can display or download the PDF.
+      window.open(downloadUrl, "_blank", "noopener,noreferrer");
+    });
+  </script>
+</body>
+</html>
